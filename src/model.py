@@ -19,6 +19,7 @@ input_ids = tokenizer.apply_chat_template(
     add_generation_prompt=True
 )
 
+print(f"Tokenizer length: {len(tokenizer)}")
 print(f"Input token count: {len(input_ids)}")
 print(f"First token IDs: {input_ids[:20]}")
 
