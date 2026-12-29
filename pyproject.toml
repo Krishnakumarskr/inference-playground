@@ -1,0 +1,18 @@
+[project]
+name = "inference-playground"
+version = "0.1.0"
+description = "Hands-on experiments for LLM inference engineering"
+readme = "README.md"
+authors = [
+    { name = "Krishna kumar S" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1.6",
+    "ollama>=0.6.5",
+    "transformers>=5.27.1",
+]
+
+[tool.uv]
+# This is a learning workspace with topic packages, not a distributable package.
+package = false
