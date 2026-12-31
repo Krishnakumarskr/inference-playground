@@ -22,23 +22,32 @@ def scaled_dot_product_attention(Q, K, V):
     return output, attention_scores
 
 
-Q = np.array([
-    [1, 0],
-    [0, 1],
-    [1, 1]
-], dtype=np.float32)
 
-K = np.array([
-    [1, 0],
-    [0, 1],
-    [1, 1]
-], dtype=np.float32)
+#QKV projections
+X = np.array([
+    [1, 2],
+    [3, 4],
+    [5, 6]
+])
 
-V = np.array([
-    [10, 0],
-    [0, 10],
-    [5, 5]
-], dtype=np.float32)
+Wq = np.array([
+    [1, 0],
+    [0, 1]
+])
+
+Wk = np.array([
+    [1, 1],
+    [0, 1]
+])
+
+Wv = np.array([
+    [2, 0],
+    [0, 2]
+])
+
+Q = X @ Wq
+K = X @ Wk
+V = X @ Wv
 
 print(scaled_dot_product_attention(Q,K,V))
     
