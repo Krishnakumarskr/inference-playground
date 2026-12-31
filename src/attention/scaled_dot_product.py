@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def softmax(x, axis):
     x = x - np.max(x, axis=axis, keepdims=True)
 
@@ -7,7 +8,7 @@ def softmax(x, axis):
 
     return exp_x / np.sum(exp_x, axis=axis, keepdims=True)
 
-def scaled_dot_product_attention(Q, K, V):
+def scaled_dot_product_attention(Q, K, V, seq_len):
 
     d_k = K.shape[-1]
 
@@ -15,7 +16,11 @@ def scaled_dot_product_attention(Q, K, V):
 
     scaled_score = scores / np.sqrt(d_k)
 
-    attention_scores = softmax(scaled_score, axis=-1)
+    #Implement causal masking
+    mask = np.tril(np.ones((seq_len, seq_len)))
+    masked_score = np.where(mask == 1, scaled_score, -np.inf)
+
+    attention_scores = softmax(masked_score, axis=-1)
 
     output = attention_scores @ V
 
@@ -49,5 +54,5 @@ Q = X @ Wq
 K = X @ Wk
 V = X @ Wv
 
-print(scaled_dot_product_attention(Q,K,V))
+print(scaled_dot_product_attention(Q,K,V, X.shape[0]))
     
